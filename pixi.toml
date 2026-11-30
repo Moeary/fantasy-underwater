@@ -1,0 +1,19 @@
+[workspace]
+name = "fantasy-underwater"
+description = "Fantasy Underwater Reef Sanctuary — Procedural 3D Underwater World (Pixi + pnpm + React + TS + Three.js WebGPU)"
+channels = ["conda-forge"]
+platforms = ["win-64"]
+
+[tasks]
+dev = "pnpm run dev"
+start = "pnpm run dev"
+build = "pnpm run build"
+preview = "pnpm run preview"
+typecheck = "pnpm run typecheck"
+lint = "pnpm run lint"
+test = "pnpm run test"
+check = "pnpm run check"
+
+[dependencies]
+nodejs = ">=26.13.0,<26.14"
+pnpm = ">=12.18.0,<13"

@@ -1,0 +1,285 @@
+:root {
+  color-scheme: dark;
+  --ocean-panel: rgba(3, 20, 42, 0.56);
+  --ocean-border: rgba(94, 214, 240, 0.24);
+  --ocean-border-strong: rgba(114, 238, 255, 0.62);
+  --ocean-text: #e6f7fc;
+  --ocean-muted: rgba(188, 228, 242, 0.78);
+  --ocean-accent: #52e2f7;
+  --ocean-accent-bg: rgba(38, 178, 212, 0.26);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #020c22;
+  color: var(--ocean-text);
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  user-select: none;
+}
+
+.app-shell {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+.underwater-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  cursor: grab;
+}
+
+.underwater-canvas:active {
+  cursor: grabbing;
+}
+
+.hud-root {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 16px 20px;
+  z-index: 10;
+}
+
+.hud-topbar {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.hud-brand {
+  pointer-events: auto;
+  background: var(--ocean-panel);
+  border: 1px solid var(--ocean-border);
+  border-radius: 12px;
+  padding: 10px 14px;
+  backdrop-filter: blur(10px);
+}
+
+.hud-title {
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--ocean-text);
+}
+
+.hud-subtitle {
+  margin-top: 2px;
+  font-size: 11px;
+  color: var(--ocean-muted);
+}
+
+.hud-telemetry {
+  pointer-events: auto;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  background: var(--ocean-panel);
+  border: 1px solid var(--ocean-border);
+  border-radius: 12px;
+  padding: 8px 10px;
+  backdrop-filter: blur(10px);
+}
+
+.hud-pill {
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: rgba(8, 36, 68, 0.72);
+  border: 1px solid rgba(114, 224, 248, 0.2);
+  color: var(--ocean-text);
+}
+
+.hud-pill-accent {
+  color: var(--ocean-accent);
+  border-color: rgba(82, 226, 247, 0.45);
+}
+
+.hud-icon-btn,
+.hud-btn,
+.hud-pose-btn,
+.hud-restore-btn {
+  appearance: none;
+  border: 1px solid var(--ocean-border);
+  background: rgba(5, 26, 52, 0.76);
+  color: var(--ocean-text);
+  border-radius: 8px;
+  font: inherit;
+  cursor: pointer;
+  transition: background-color 140ms ease, border-color 140ms ease, transform 100ms ease;
+}
+
+.hud-icon-btn:hover,
+.hud-btn:hover,
+.hud-pose-btn:hover,
+.hud-restore-btn:hover {
+  background: rgba(16, 66, 108, 0.86);
+  border-color: var(--ocean-border-strong);
+}
+
+.hud-icon-btn {
+  font-size: 11px;
+  padding: 4px 8px;
+}
+
+.hud-restore-btn {
+  position: fixed;
+  top: 14px;
+  right: 16px;
+  z-index: 20;
+  font-size: 12px;
+  padding: 6px 12px;
+  backdrop-filter: blur(8px);
+}
+
+.hud-bottom {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.hud-controls-card {
+  pointer-events: auto;
+  background: var(--ocean-panel);
+  border: 1px solid var(--ocean-border);
+  border-radius: 12px;
+  padding: 10px 12px;
+  backdrop-filter: blur(10px);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.hud-controls-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  font-size: 11px;
+  color: var(--ocean-muted);
+}
+
+.hud-controls-row kbd {
+  display: inline-block;
+  padding: 1px 5px;
+  margin-right: 3px;
+  border-radius: 4px;
+  font-size: 10px;
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+  background: rgba(82, 226, 247, 0.16);
+  border: 1px solid rgba(82, 226, 247, 0.35);
+  color: var(--ocean-text);
+}
+
+.hud-controls-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.hud-btn {
+  font-size: 12px;
+  font-weight: 600;
+  padding: 6px 11px;
+}
+
+.hud-btn-active {
+  background: var(--ocean-accent-bg);
+  border-color: var(--ocean-accent);
+  color: #ffffff;
+}
+
+.hud-poses {
+  pointer-events: auto;
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  max-width: 720px;
+}
+
+.hud-pose-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  font-size: 11px;
+  backdrop-filter: blur(10px);
+}
+
+.hud-pose-btn-active {
+  background: var(--ocean-accent-bg);
+  border-color: var(--ocean-accent);
+  color: #ffffff;
+}
+
+.hud-pose-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  border-radius: 5px;
+  font-size: 10px;
+  font-weight: 700;
+  background: rgba(82, 226, 247, 0.18);
+  color: var(--ocean-accent);
+}
+
+.hud-pose-label {
+  white-space: nowrap;
+}
+
+.error-banner {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: rgba(2, 12, 34, 0.9);
+}
+
+.error-card {
+  max-width: 520px;
+  background: rgba(8, 28, 54, 0.94);
+  border: 1px solid rgba(255, 118, 138, 0.45);
+  border-radius: 14px;
+  padding: 20px 24px;
+}
+
+.error-card h1 {
+  margin: 0 0 8px;
+  font-size: 18px;
+  color: #ffd0d8;
+}
+
+.error-card p {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--ocean-muted);
+}

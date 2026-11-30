@@ -1,0 +1,10 @@
+node_modules
+dist
+.pixi
+.vercel
+.pnpmrc
+.env*
+*.local
+*.log
+.DS_Store
+renders
